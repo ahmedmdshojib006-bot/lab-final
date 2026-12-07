@@ -1,11 +1,13 @@
 const express = require('express');
 const { authenticate } = require('../middleware/auth');
+const { register, login, logout, getMe } = require('../controllers/authController');
 
 const router = express.Router();
 
-// Placeholder routes on main skeleton — Member 1 implements F1 here.
-router.get('/me', authenticate, (req, res) => {
-  res.json({ user: req.user });
-});
+router.post('/register', register);
+router.post('/signup', register);
+router.post('/login', login);
+router.post('/logout', authenticate, logout);
+router.get('/me', authenticate, getMe);
 
 module.exports = router;

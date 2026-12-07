@@ -1,35 +1,40 @@
-import { useEffect, useState } from 'react';
-import api from './api/client';
+import { Route, Routes } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
+import HomePage from './pages/HomePage';
+import LoginPage from './pages/LoginPage';
+import RegisterPage from './pages/RegisterPage';
+import ProfilePage from './pages/ProfilePage';
+import AdminVehiclesPage from './pages/AdminVehiclesPage';
 
 export default function App() {
-  const [vehicles, setVehicles] = useState([]);
-  const [currentUser, setCurrentUser] = useState(null);
-
-  useEffect(() => {
-    api.get('/auth/me').then((res) => setCurrentUser(res.data.user)).catch(() => {});
-    api.get('/vehicles').then((res) => setVehicles(res.data.vehicles || [])).catch(() => {});
-  }, []);
-
   return (
-    <div className="container">
-      <header className="topbar">
-        <h1>Team 5: Vehicle Rental (Shared Skeleton)</h1>
-        {currentUser && (
-          <span className="badge">
-            Stub User: {currentUser.name} ({currentUser.role})
-          </span>
-        )}
-      </header>
-      <main className="card">
-        <h2>Seeded Vehicles ({vehicles.length})</h2>
-        <ul>
-          {vehicles.map((v) => (
-            <li key={v._id}>
-              {v.name} — {v.type} — ৳{v.daily_rate}/day ({v.available ? 'Available' : 'Unavailable'})
-            </li>
-          ))}
-        </ul>
+    <AuthProvider>
+      <Navbar />
+      <main className="container">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/profile"
+            element={
+              <ProtectedRoute>
+                <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/vehicles"
+            element={
+              <ProtectedRoute allowedRoles={['admin']}>
+                <AdminVehiclesPage />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
       </main>
-    </div>
+    </AuthProvider>
   );
 }
