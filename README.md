@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Vehicle Rental — Member 2 (F3 + F4)
 
 Stack: React (Vite), Node/Express, MongoDB/Mongoose.
@@ -44,3 +45,6 @@ Then start the API with `npm run dev`. In the React app choose **Admin Login**:
 - Password: `Admin@12345`
 
 Change this demo password before using the app beyond local testing. The login endpoint is `POST /api/auth/login`; it returns a JWT compatible with the vehicle admin middleware.
+=======
+# lab-final
+>>>>>>> fa43d9fc187844dc0204f43814d102c382c01a2d
