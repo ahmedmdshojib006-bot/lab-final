@@ -5,7 +5,9 @@ async function connectDB(uri) {
   if (mongoose.connection.readyState === 1) {
     return mongoose.connection;
   }
-  await mongoose.connect(mongoUri);
+  await mongoose.connect(mongoUri, {
+    serverSelectionTimeoutMS: 5000
+  });
   return mongoose.connection;
 }
 
