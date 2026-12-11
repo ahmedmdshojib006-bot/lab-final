@@ -22,6 +22,7 @@ export default function Navbar() {
           <NavLink to="/" end>
             Vehicles
           </NavLink>
+          {isAuthenticated && <NavLink to="/bookings">My Bookings</NavLink>}
           {isAuthenticated && <NavLink to="/profile">Profile</NavLink>}
           {isAdmin && <NavLink to="/admin/vehicles">Manage Vehicles</NavLink>}
         </nav>

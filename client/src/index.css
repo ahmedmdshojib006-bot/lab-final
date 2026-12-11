@@ -369,3 +369,135 @@ a:hover {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.85rem;
 }
+
+
+.btn-full {
+  width: 100%;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-danger {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.vehicle-card-actions {
+  margin-top: 12px;
+}
+
+.booking-panel {
+  border-color: #93c5fd;
+  background: #f8fbff;
+}
+
+.booking-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 14px;
+  align-items: end;
+}
+
+.booking-summary-box {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  min-width: 110px;
+}
+
+.booking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.booking-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+  flex-wrap: wrap;
+}
+
+.booking-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.booking-title-row h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.booking-dates {
+  margin: 6px 0 0;
+}
+
+.booking-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.booking-price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.booking-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: capitalize;
+}
+
+.booking-status.status-booked {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.booking-status.status-active {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.booking-status.status-returned {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.booking-status.status-cancelled {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.small-note {
+  font-size: 0.82rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px 0;
+}
+
+@media (max-width: 720px) {
+  .booking-form-row {
+    grid-template-columns: 1fr;
+  }
+}

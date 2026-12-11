@@ -1,13 +1,12 @@
 const express = require('express');
-const Booking = require('../models/Booking');
 const { authenticate } = require('../middleware/auth');
+const { createBooking, getMyBookings, cancelBooking } = require('../controllers/bookingController');
 
 const router = express.Router();
 
-// Member 3 implements F5 (book a vehicle) and F6 (cancel a booking).
-router.get('/my', authenticate, async (req, res) => {
-  const bookings = await Booking.find({ user: req.user._id }).populate('vehicle');
-  res.json({ bookings });
-});
+// Member 3: F5 (book a vehicle) and F6 (cancel a booking).
+router.get('/my', authenticate, getMyBookings);
+router.post('/', authenticate, createBooking);
+router.patch('/:id/cancel', authenticate, cancelBooking);
 
 module.exports = router;
